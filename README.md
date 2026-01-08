@@ -1,66 +1,63 @@
-## Foundry
+# ERC20 NFT Mint
 
-**Foundry is a blazing fast, portable and modular toolkit for Ethereum application development written in Rust.**
+A Solidity project built with Foundry that implements a classic ERC721 NFT contract where minting requires payment in a specific ERC20 token.
 
-Foundry consists of:
+## Description
 
-- **Forge**: Ethereum testing framework (like Truffle, Hardhat and DappTools).
-- **Cast**: Swiss army knife for interacting with EVM smart contracts, sending transactions and getting chain data.
-- **Anvil**: Local Ethereum node, akin to Ganache, Hardhat Network.
-- **Chisel**: Fast, utilitarian, and verbose solidity REPL.
+This project fulfills the requirement: "Purchase NFT with ERC20 tokens. Build a classic NFT that can only be minted by paying with a particular ERC20 token."
 
-## Documentation
+The [`SecureTokenNFT`](src/NFTMint.sol) contract inherits from OpenZeppelin's ERC721 and enforces that NFTs can only be minted upon successful transfer of a specified amount of a particular ERC20 token from the minter to the contract.
 
-https://book.getfoundry.sh/
+## Features
 
-## Usage
+- ERC20 compliant NFT
+- Minting restricted to payment in a specific ERC20 token
+- Owner can withdraw accumulated tokens
+- Reentrancy protection
+- SafeERC20 for compatibility with various ERC20 implementations
+- Comprehensive unit tests
 
-### Build
+## Setup
 
-```shell
-$ forge build
+Install dependencies:
+
+```bash
+forge install
 ```
 
-### Test
+## Testing
 
-```shell
-$ forge test
+Run the test suite:
+
+```bash
+forge test
 ```
 
-### Format
+## Deployment
 
-```shell
-$ forge fmt
+Deploy the contracts using the provided script:
+
+```bash
+forge script script/DeployNFT.s.sol --rpc-url <rpc_url> --private-key <private_key> --broadcast
 ```
 
-### Gas Snapshots
+This deploys a mock ERC20 token and the NFT contract for testing purposes. For production, modify the script to use an existing ERC20 address.
 
-```shell
-$ forge snapshot
+## Minting
+
+To mint an NFT, use the mint script:
+
+```bash
+NFT_ADDRESS=<nft_address> TOKEN_ADDRESS=<token_address> MINT_PRICE=<price> forge script script/MintNFT.s.sol --rpc-url <rpc_url> --private-key <private_key> --broadcast
 ```
 
-### Anvil
+Ensure the caller has sufficient tokens and has approved the NFT contract.
 
-```shell
-$ anvil
-```
+## Built With
 
-### Deploy
+- [Foundry](https://book.getfoundry.sh/) - Ethereum development toolkit
+- [OpenZeppelin Contracts](https://openzeppelin.com/contracts/) - Secure smart contract library
 
-```shell
-$ forge script script/Counter.s.sol:CounterScript --rpc-url <your_rpc_url> --private-key <your_private_key>
-```
+## License
 
-### Cast
-
-```shell
-$ cast <subcommand>
-```
-
-### Help
-
-```shell
-$ forge --help
-$ anvil --help
-$ cast --help
-```
+This project is licensed under the MIT License.
